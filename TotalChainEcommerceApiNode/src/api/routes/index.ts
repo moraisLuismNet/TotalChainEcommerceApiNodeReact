@@ -1,0 +1,40 @@
+import express from "express";
+const router = express.Router();
+
+import authRoutes from "./authRoutes";
+import usersRoutes from "./usersRoutes";
+import categoriesRoutes from "./categoriesRoutes";
+import subCategoriesRoutes from "./subCategoriesRoutes";
+import referencesRoutes from "./referencesRoutes";
+import productsRoutes from "./productsRoutes";
+import cartsRoutes from "./cartsRoutes";
+import cartDetailsRoutes from "./cartDetailsRoutes";
+import ordersRoutes from "./ordersRoutes";
+import paymentRoutes from "./paymentRoutes";
+import shipmentsRoutes from "./shipmentsRoutes";
+import kardexRoutes from "./kardexRoutes";
+import stocksRoutes from "./stocksRoutes";
+import auditLogRoutes from "./auditLogRoutes";
+import mailsRoutes from "./mailsRoutes";
+import messagesRoutes from "./messagesRoutes";
+import imageRoutes from "./imageRoutes";
+
+router.use("/auth", authRoutes);
+router.use("/users", usersRoutes);
+router.use("/categories", categoriesRoutes);
+router.use("/subcategories", subCategoriesRoutes);
+router.use("/references", referencesRoutes);
+router.use("/products", productsRoutes);
+router.use("/carts", cartsRoutes);
+router.use("/cartdetails", cartDetailsRoutes);
+router.use("/orders", ordersRoutes);
+router.use("/payments", paymentRoutes);
+router.use("/shipments", shipmentsRoutes);
+router.use("/kardex", kardexRoutes);
+router.use("/stocks", stocksRoutes);
+router.use("/auditlogs", auditLogRoutes);
+router.use("/mails", mailsRoutes);
+router.use("/messages", messagesRoutes);
+router.use("/images", imageRoutes);
+
+export default router;

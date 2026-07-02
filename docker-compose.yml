@@ -1,0 +1,57 @@
+services:
+  totalchainecommerceapi:
+    build:
+      context: ./TotalChainEcommerceApiNode
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=development
+      - PORT=5000
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_DATABASE=TotalChainEcommerce
+      - DB_USER=postgres
+      - DB_PASSWORD=root
+      - DB_POSTGRESQL_CONNECTION=Host=postgres;Database=TotalChainEcommerce;Username=postgres;Password=root;Port=5432
+      - OPENWA_BASE_URL=http://host.docker.internal:2785/api
+      - OPENWA_API_KEY=owa_k1_3b8d48bfb7bb52b07ba68f4f6863f3c5f8afa8c7437799f2779551c0637c538e
+    env_file:
+      - ./TotalChainEcommerceApiNode/.env
+    depends_on:
+      - postgres
+    networks:
+      - totalchainecommercenet
+
+  totalchainecommercereact:
+    build:
+      context: ./TotalChainEcommerceReact
+      dockerfile: Dockerfile
+    ports:
+      - "4200:80"
+    environment:
+      - NODE_ENV=development
+    depends_on:
+      - totalchainecommerceapi
+    networks:
+      - totalchainecommercenet
+
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=root
+      - POSTGRES_DB=TotalChainEcommerce
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - totalchainecommercenet
+
+volumes:
+  postgres_data:
+
+networks:
+  totalchainecommercenet:
+    driver: bridge
